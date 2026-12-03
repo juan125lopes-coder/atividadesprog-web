@@ -2,9 +2,7 @@
    Música de fundo que começa no clique do "Entrar" e continua nas outras páginas.
    O arquivo da música fica na mesma pasta dos arquivos .html (sem subpasta). */
 (function () {
-  var ARQUIVO = encodeURIComponent(
-    "Dragon Ball Super OST - Batalha Final (Instrumental) [Original] [t1dNyyKeOUw].mp3"
-  );
+ var ARQUIVO = "batalha-final.mp3";
   var VOLUME = 0.5;
 
   var K_INICIADA = "musicaIniciada"; // a música já foi iniciada alguma vez?
