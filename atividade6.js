@@ -47,14 +47,14 @@ form.addEventListener("submit", function (e) {
     sucesso.textContent =
       "Login realizado com sucesso! Redirecionando...";
 
-    // Inicia a música após o clique do usuário
+    // Inicia a música diretamente no clique do login
     if (typeof window.iniciarMusica === "function") {
       window.iniciarMusica();
     } else {
-      console.error("A função iniciarMusica não foi encontrada!");
+      console.error("Arquivo musica.js não carregado!");
     }
 
-    // Aguarda antes de mudar de página
+    // Redireciona para a próxima página
     setTimeout(function () {
       window.location.href = "att1cc.html";
     }, 1500);
