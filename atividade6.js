@@ -15,18 +15,23 @@ const campos = [
   }
 ];
 
+// Marca os campos com erro
 function marcarErro(campo) {
   campo.input.classList.add("invalido");
+
   campo.erro.textContent =
     "O campo " + campo.nome + " deve ser preenchido.";
 }
 
+// Remove os erros
 function limparErro(campo) {
   campo.input.classList.remove("invalido");
   campo.erro.textContent = "";
 }
 
+// Validação do formulário
 form.addEventListener("submit", function (e) {
+
   e.preventDefault();
 
   sucesso.textContent = "";
@@ -34,38 +39,59 @@ form.addEventListener("submit", function (e) {
   let valido = true;
 
   campos.forEach(function (campo) {
+
     if (campo.input.value.trim() === "") {
+
       marcarErro(campo);
       valido = false;
+
     } else {
+
       limparErro(campo);
+
     }
+
   });
 
+  // Se os campos estiverem preenchidos
   if (valido) {
 
     sucesso.textContent =
       "Login realizado com sucesso! Redirecionando...";
 
-    // Inicia a música diretamente no clique do login
-    if (typeof window.iniciarMusica === "function") {
+    // Inicia a música diretamente no envio do formulário
+    if (window.audioFundo) {
+
       window.iniciarMusica();
+
     } else {
-      console.error("Arquivo musica.js não carregado!");
+
+      console.error("O arquivo musica.js não foi carregado!");
+
     }
 
-    // Redireciona para a próxima página
+    // Aguarda antes de mudar de página
     setTimeout(function () {
+
       window.location.href = "att1cc.html";
-    }, 1500);
+
+    }, 2000);
+
   }
+
 });
 
 // Remove os erros enquanto o usuário digita
 campos.forEach(function (campo) {
+
   campo.input.addEventListener("input", function () {
+
     if (campo.input.value.trim() !== "") {
+
       limparErro(campo);
+
     }
+
   });
+
 });
