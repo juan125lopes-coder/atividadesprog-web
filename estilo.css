@@ -1597,4 +1597,17 @@ RESPONSIVIDADE — TABLETS E CELULARES
         background: #ffb300;
       }
 
+/* =================================================
+   CORREÇÃO - PAINÉIS DE FUSÃO COM MESMA ALTURA
+   ================================================= */
+
+body:where(:has(> .estrelas)) .fusoes {
+    align-items: stretch;
+}
+
+body:where(:has(> .estrelas)) .fusoes .painel {
+    display: flex;
+    flex-direction: column;
+}
+
       
