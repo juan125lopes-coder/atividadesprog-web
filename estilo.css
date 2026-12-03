@@ -1,0 +1,1600 @@
+/* ==============================================================
+   DRAGON BALL - BASE (index e atividade 2)
+   ============================================================== */
+:root {
+    --laranja: #ff9a1f;
+    --amarelo: #ffd800;
+    --fundo: #05030d;
+}
+body:where(:has(> .estrelas)),
+body:where(:has(> .estrelas)) * {
+    box-sizing: border-box;
+}
+html:has(body:where(:has(> .estrelas))) {
+    scroll-behavior: smooth;
+}
+body:where(:has(> .estrelas)) {
+    margin: 0;
+    font-family: Roboto, Verdana, Arial, sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(80, 40, 200, .45), transparent 45%),
+        radial-gradient(ellipse at 90% 30%, rgba(30, 90, 220, .35), transparent 40%),
+        radial-gradient(ellipse at 10% 95%, rgba(255, 110, 0, .45), transparent 40%),
+        radial-gradient(ellipse at 90% 95%, rgba(40, 120, 255, .35), transparent 40%),
+        var(--fundo);
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+/* ---------- ESTRELAS ANIMADAS ---------- */
+body:where(:has(> .estrelas)) .estrelas {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 20px, #ffe9a8, transparent),
+        radial-gradient(1px 1px at 230px 120px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 300px 60px, #bcd4ff, transparent);
+
+    background-size: 320px 160px;
+    animation: brilho 4s ease-in-out infinite alternate;
+}
+@keyframes brilho {
+    from {
+        opacity: .45;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+body:where(:has(> .estrelas)) header,
+body:where(:has(> .estrelas)) nav,
+body:where(:has(> .estrelas)) main,
+body:where(:has(> .estrelas)) footer {
+    position: relative;
+    z-index: 1;
+}
+/* ---------- HEADER ---------- */
+body:where(:has(> .estrelas)) #topo {
+    background: #000;
+    line-height: 0;
+}
+body:where(:has(> .estrelas)) #topo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3.3 / 1;
+    object-fit: cover;
+    object-position: center;
+}
+/* Título acessível para leitores de tela */
+body:where(:has(> .estrelas)) #topo h1,
+body:where(:has(> .estrelas)) .so-leitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    margin: 0;
+}
+/* ---------- NAV ---------- */
+body:where(:has(> .estrelas)) nav {
+    background: rgba(0, 0, 0, .85);
+    border-top: 1px solid var(--laranja);
+    border-bottom: 1px solid var(--laranja);
+    box-shadow: 0 0 25px rgba(255, 140, 0, .4);
+
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+body:where(:has(> .estrelas)) nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+/* Seletor de filho */
+body:where(:has(> .estrelas)) nav > ul > li + li {
+    border-left: 1px solid rgba(255, 255, 255, .4);
+}
+body:where(:has(> .estrelas)) nav a {
+    display: block;
+    padding: 16px 32px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s;
+}
+body:where(:has(> .estrelas)) nav a:hover {
+    color: var(--amarelo);
+    text-shadow: 0 0 10px var(--laranja);
+    transform: translateY(-2px);
+}
+/* ---------- MAIN ---------- */
+body:where(:has(> .estrelas)) main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+    position: relative;
+}
+body:where(:has(> .estrelas)) section {
+    margin-bottom: 120px;
+}
+body:where(:has(> .estrelas)) section:last-child {
+    margin-bottom: 0;
+}
+/* ---------- TÍTULOS DAS SEÇÕES ---------- */
+body:where(:has(> .estrelas)) h2 {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin: 0 0 16px;
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+    font-style: italic;
+    text-shadow: 0 0 14px var(--laranja);
+}
+body:where(:has(> .estrelas)) h2::after {
+    content: "";
+    flex: 1;
+    height: 3px;
+
+    background: linear-gradient(90deg, var(--laranja), transparent);
+    box-shadow: 0 0 12px var(--laranja);
+}
+/* ---------- ESFERA DO DRAGÃO ---------- */
+body:where(:has(> .estrelas)) .esfera {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle at 35% 30%,
+        #ffe27a,
+        #ff8a00 55%,
+        #b34a00
+    );
+
+    box-shadow: 0 0 20px rgba(255, 150, 0, .9);
+    position: relative;
+}
+body:where(:has(> .estrelas)) .esfera::after {
+    content: "★ ★\A ★";
+    white-space: pre;
+
+    position: absolute;
+    inset: 0;
+
+    display: grid;
+    place-items: center;
+    text-align: center;
+
+    font-size: 10px;
+    line-height: 1.1;
+    color: #d00;
+}
+/* ---------- GRADE DE CARDS ---------- */
+body:where(:has(> .estrelas)) .grade {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+/* ---------- CARDS ---------- */
+body:where(:has(> .estrelas)) .cartao {
+    background: rgba(0, 0, 0, .82);
+    border: 1px solid var(--laranja);
+    border-radius: 10px;
+    overflow: hidden;
+
+    text-align: center;
+    padding-bottom: 14px;
+
+    box-shadow: 0 0 14px rgba(255, 150, 0, .25);
+    backdrop-filter: blur(4px);
+
+    transition: transform .3s, box-shadow .3s;
+}
+body:where(:has(> .estrelas)) .cartao:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 0 30px rgba(255, 180, 0, .8);
+}
+/* ---------- IMAGENS DOS CARDS ---------- */
+body:where(:has(> .estrelas)) .foto {
+    height: 200px;
+
+    background: linear-gradient(
+        135deg,
+        #2a1a6e,
+        #7a2bd0 50%,
+        #ff8a00
+    );
+
+    overflow: hidden;
+}
+body:where(:has(> .estrelas)) .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* ---------- TEXTOS DOS CARDS ---------- */
+body:where(:has(> .estrelas)) .cartao h3 {
+    margin: 12px 0 2px;
+    font-size: 1.7rem;
+    font-style: italic;
+
+    color: var(--amarelo);
+    text-shadow: 0 0 8px var(--laranja);
+}
+body:where(:has(> .estrelas)) .cartao h4 {
+    margin: 0 0 10px;
+    font-size: .85rem;
+    font-style: italic;
+}
+body:where(:has(> .estrelas)) .cartao p {
+    margin: 0 18px 10px;
+    font-size: .92rem;
+    line-height: 1.45;
+    text-align: left;
+}
+/* ---------- GOKU NA NUVEM: ZIG-ZAG DESCENDENTE ---------- */
+body:where(:has(> .estrelas)) .dragao {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 10;
+    pointer-events: none;
+}
+/* Desativa o antigo rastro de energia */
+body:where(:has(> .estrelas)) .dragao::before {
+    display: none;
+}
+body:where(:has(> .estrelas)) .dragao img {
+    position: absolute;
+
+    left: -20%;
+    top: 0;
+
+    height: 180px;
+    width: auto;
+
+    filter: drop-shadow(0 0 18px rgba(255, 200, 0, .7));
+
+    animation: zigzag 35s linear infinite;
+}
+/* Movimento lento alternando entre os lados e descendo */
+@keyframes zigzag {
+
+    0% {
+        left: -20%;
+        top: 0%;
+        transform: rotate(5deg);
+    }
+
+    25% {
+        left: 75%;
+        top: 20%;
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        left: -15%;
+        top: 45%;
+        transform: rotate(5deg);
+    }
+
+    75% {
+        left: 75%;
+        top: 70%;
+        transform: rotate(-5deg);
+    }
+
+    100% {
+        left: -20%;
+        top: 100%;
+        transform: rotate(5deg);
+    }
+}
+/* ---------- FOOTER ---------- */
+body:where(:has(> .estrelas)) #rodape {
+    text-align: center;
+    padding: 22px;
+
+    background: rgba(0, 0, 0, .9);
+    border-top: 1px solid var(--laranja);
+    box-shadow: 0 -4px 25px rgba(255, 140, 0, .35);
+}
+body:where(:has(> .estrelas)) #rodape p {
+    margin: 0 0 10px;
+}
+/* ---------- INPUT ---------- */
+body:where(:has(> .estrelas)) input[type="text"] {
+    padding: 8px 12px;
+    border-radius: 6px;
+
+    border: 1px solid var(--laranja);
+    background: #000;
+    color: #fff;
+}
+body:where(:has(> .estrelas)) input[type="text"]:focus {
+    outline: none;
+    box-shadow: 0 0 10px var(--laranja);
+}
+body:where(:has(> .estrelas)) input:invalid {
+    border-color: #f33;
+}
+body:where(:has(> .estrelas)) input:valid {
+    border-color: #3d6;
+}
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 800px) {
+body:where(:has(> .estrelas)) .grade {
+        grid-template-columns: 1fr;
+    }
+body:where(:has(> .estrelas)) nav a {
+        padding: 12px 16px;
+    }
+body:where(:has(> .estrelas)) .dragao img {
+        height: 120px;
+    }
+}
+/* Respeita quem prefere animações reduzidas */
+@media (prefers-reduced-motion: reduce) {
+body:where(:has(> .estrelas)) .estrelas {
+        animation: none;
+    }
+body:where(:has(> .estrelas)) .dragao img {
+        animation: none;
+    }
+html:has(body:where(:has(> .estrelas))) {
+        scroll-behavior: auto;
+    }
+}
+/* GOKU FLUTUANDO NO CANTO DA TELA */
+body:where(:has(> .estrelas)) .goku-flutuando {
+    position: fixed;
+    right: 20px;
+    bottom: 15px;
+    width: 170px;
+    z-index: 100;
+    pointer-events: none;
+}
+body:where(:has(> .estrelas)) .goku-flutuando img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px #168bff);
+}
+/* AJUSTE PARA CELULARES */
+@media (max-width: 600px) {
+body:where(:has(> .estrelas)) .goku-flutuando {
+        width: 105px;
+        right: 5px;
+        bottom: 10px;
+    }
+}
+/* Título Personagens Lendários */
+body:where(:has(> .estrelas)) .titulo-personagens {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    color: white;
+    font-size: 32px;
+}
+/* GIF pequeno ao lado do título */
+body:where(:has(> .estrelas)) .esferas-pequenas {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    display: inline-block;
+}
+/* GOHAN NO CANTO INFERIOR ESQUERDO */
+body:where(:has(> .estrelas)) .gohan-flutuando {
+    position: fixed;
+    bottom: 0;
+    left: 15px;
+    width: 170px;
+    z-index: 100;
+    pointer-events: none;
+}
+body:where(:has(> .estrelas)) .gohan-flutuando img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    animation: flutuarGohan 3s ease-in-out infinite;
+}
+@keyframes flutuarGohan {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+/* Ajuste para celulares */
+@media (max-width: 600px) {
+body:where(:has(> .estrelas)) .gohan-flutuando {
+        width: 95px;
+        left: 5px;
+    }
+}
+body:where(:has(> .estrelas)) .botao {
+  display: inline-block;
+  padding: 12px 26px;
+  border: 2px solid #ffd800;
+  border-radius: 30px;
+  background: linear-gradient(#ff9a1f, #d35400);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: .25s;
+}
+body:where(:has(> .estrelas)) .botao:hover { transform: translateY(-2px); box-shadow: 0 0 20px #ff9a1f; }
+/* =========================================================
+   ATIVIDADE 2 - NÍVEIS DE PODER (ADICIONAR AO FINAL DO CSS)
+   ========================================================= */
+body:where(:has(> .estrelas)) .intro {
+    font-size: 1.05rem;
+    color: #ddd;
+    margin-bottom: 35px;
+}
+/* Container que organiza os cards lado a lado e alinha pela base */
+body:where(:has(> .estrelas)) .area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end; /* Faz as caixas crescerem para cima, como um gráfico */
+    justify-content: center;
+    gap: 24px;
+    padding-top: 20px;
+}
+/* Agrupa a caixa do GIF e a legenda externa em coluna */
+body:where(:has(> .estrelas)) .item-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+/* Estilo base da caixa (seguindo a identidade visual do seu site) */
+body:where(:has(> .estrelas)) .caixa {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid var(--laranja);
+    background: rgba(0, 0, 0, 0.85);
+    box-shadow: 0 0 15px rgba(255, 150, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+body:where(:has(> .estrelas)) .item-card:hover .caixa {
+    transform: translateY(-6px);
+    box-shadow: 0 0 28px rgba(255, 216, 0, 0.85);
+    border-color: var(--amarelo);
+}
+/* GIF ocupando 100% do card sem distorcer */
+body:where(:has(> .estrelas)) .caixa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    position: relative;
+    z-index: 2;
+}
+/* Número identificador no canto superior esquerdo */
+body:where(:has(> .estrelas)) .caixa .num {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 3;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--laranja);
+    color: #000;
+    font-weight: 900;
+    font-size: 0.85rem;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 8px #000;
+}
+/* Texto de fallback caso o GIF não seja encontrado */
+body:where(:has(> .estrelas)) .caixa .placeholder {
+    position: absolute;
+    z-index: 1;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+    padding: 8px;
+}
+/* Textos de identificação fora da caixa */
+body:where(:has(> .estrelas)) .info-texto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 180px;
+}
+body:where(:has(> .estrelas)) .info-texto strong {
+    color: var(--amarelo);
+    font-size: 1rem;
+    font-style: italic;
+    text-shadow: 0 0 8px var(--laranja);
+}
+body:where(:has(> .estrelas)) .info-texto small {
+    color: #ccc;
+    font-size: 0.8rem;
+    margin-top: 2px;
+}
+/* ---------- ESCALA PROGRESSIVA DOS 9 NÍVEIS ---------- */
+body:where(:has(> .estrelas)) #caixa1 { width: 110px; height: 110px; }
+body:where(:has(> .estrelas)) #caixa2 { width: 125px; height: 130px; }
+body:where(:has(> .estrelas)) #caixa3 { width: 140px; height: 150px; }
+body:where(:has(> .estrelas)) #caixa4 { width: 155px; height: 170px; }
+body:where(:has(> .estrelas)) #caixa5 { width: 170px; height: 190px; }
+body:where(:has(> .estrelas)) #caixa6 { width: 185px; height: 210px; }
+body:where(:has(> .estrelas)) #caixa7 { width: 200px; height: 230px; }
+body:where(:has(> .estrelas)) #caixa8 { width: 215px; height: 250px; }
+body:where(:has(> .estrelas)) #caixa9 { 
+    width: 235px; 
+    height: 275px; 
+    border-color: #6bc5ff;
+    box-shadow: 0 0 25px rgba(107, 197, 255, 0.6);
+}
+/* Estilo do botão no rodapé */
+body:where(:has(> .estrelas)) #rodape .botao {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 10px 20px;
+    background: var(--laranja);
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: 0.25s;
+}
+body:where(:has(> .estrelas)) #rodape .botao:hover {
+    background: var(--amarelo);
+    box-shadow: 0 0 15px var(--laranja);
+}
+
+/* ==============================================================
+   ATIVIDADE 3 - FUSÃO DE PODER
+   ============================================================== */
+body:where(:has(> .estrelas)) main.main-fusao {
+  max-width: 1500px;
+  width: 95%;
+}
+body:where(:has(> .estrelas)) .fusoes {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+}
+/* container envolvendo cada fusão */
+body:where(:has(> .estrelas)) .fusoes .painel {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 24px;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid #ff9d1c;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255, 90, 0, 0.35);
+}
+body:where(:has(> .estrelas)) .fusoes .painel h3 {
+  color: #ffd700;
+  font-style: italic;
+  text-shadow: 0 0 10px rgba(255, 190, 0, 0.7);
+}
+body:where(:has(> .estrelas)) .fusoes .passos {
+  display: inline-block;
+  text-align: left;
+  margin-bottom: 20px;
+}
+/* imagem do scouter com a lente em cima */
+body:where(:has(> .estrelas)) .fusoes .scouter {
+  margin: 20px 0 0;
+}
+body:where(:has(> .estrelas)) .fusoes .scouter-img {
+  position: relative;
+  max-width: 100%;
+  border: 1px solid #ff9d1c;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 60, 60, 0.4);
+}
+body:where(:has(> .estrelas)) .fusoes .scouter-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* o valor aparece DENTRO da lente vermelha */
+body:where(:has(> .estrelas)) .fusoes .lente {
+  position: absolute;
+  left: 52%;
+  top: 27%;
+  width: 22%;
+  height: 21%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-8deg);
+  overflow: hidden;
+}
+body:where(:has(> .estrelas)) .fusoes .lente-valor {
+  color: #ffd700;
+  font-weight: bold;
+  font-size: clamp(0.8rem, 1.6vw, 1.8rem);
+  text-shadow: 0 0 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+}
+body:where(:has(> .estrelas)) .fusoes figcaption {
+  margin-top: 12px;
+  color: #ffb3b3;
+}
+@media (max-width: 900px) {
+body:where(:has(> .estrelas)) .fusoes {
+    flex-direction: column;
+  }
+}
+
+/* ==============================================================
+   ATIVIDADE 4 - ALTERAR TÍTULO E COR DO FUNDO
+   ============================================================== */
+body:where(:has(> .estrelas)) .controles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+body:where(:has(> .estrelas)) .campo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+body:where(:has(> .estrelas)) .campo input {
+  width: 320px;
+  max-width: 90vw;
+  padding: 12px 16px;
+  font-size: 1rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #ff9d1c;
+  border-radius: 999px;
+  outline: none;
+}
+body:where(:has(> .estrelas)) .campo input:focus {
+  box-shadow: 0 0 12px rgba(255, 157, 28, 0.7);
+}
+body:where(:has(> .estrelas)) .controles + #mensagem {
+  min-height: 1.5em;
+  margin-top: 16px;
+  text-align: center;
+  color: #ffb3b3;
+}
+
+/* ==============================================================
+   ATIVIDADE 5 - PALAVRAS-CHAVE
+   ============================================================== */
+body:where(:has(> .estrelas)) .campo-palavra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+body:where(:has(> .estrelas)) .campo-palavra input {
+  width: 320px;
+  max-width: 90vw;
+  padding: 12px 16px;
+  font-size: 1rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid #ff9d1c;
+  border-radius: 999px;
+  outline: none;
+}
+body:where(:has(> .estrelas)) .campo-palavra input:focus {
+  box-shadow: 0 0 12px rgba(255, 157, 28, 0.7);
+}
+body:where(:has(> .estrelas)) .campo-palavra + #mensagem {
+  min-height: 1.5em;
+  margin-top: 12px;
+  text-align: center;
+  color: #ffb3b3;
+}
+body:where(:has(> .estrelas)) #listaPalavras {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  margin: 20px auto 0;
+  max-width: 900px;
+}
+body:where(:has(> .estrelas)) #listaPalavras li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 8px 8px 18px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.7);
+  border: 1px solid #ff9d1c;
+  border-radius: 999px;
+  box-shadow: 0 0 12px rgba(255, 90, 0, 0.3);
+}
+body:where(:has(> .estrelas)) #listaPalavras .remover {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 1;
+  color: #fff;
+  background: #c62828;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+body:where(:has(> .estrelas)) #listaPalavras .remover:hover {
+  background: #ff3d3d;
+}
+
+/* ==============================================================
+   ATIVIDADE 6 - LOGIN
+   ============================================================== */
+body:where(:has(> .estrelas)) .form-login {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  width: 400px;
+  max-width: 92vw;
+  margin: 24px auto 0;
+  padding: 28px;
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid #ff9d1c;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(255, 90, 0, 0.35);
+}
+body:where(:has(> .estrelas)) .grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body:where(:has(> .estrelas)) .grupo label {
+  font-weight: bold;
+  color: #ffd700;
+}
+body:where(:has(> .estrelas)) .grupo input {
+  padding: 12px 16px;
+  font-size: 1rem;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #ff9d1c;
+  border-radius: 12px;
+  outline: none;
+}
+body:where(:has(> .estrelas)) .grupo input:focus {
+  box-shadow: 0 0 12px rgba(255, 157, 28, 0.7);
+}
+/* campo em branco: borda vermelha */
+body:where(:has(> .estrelas)) .grupo input.invalido {
+  border-color: #ff0000;
+}
+body:where(:has(> .estrelas)) .grupo input.invalido:focus {
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.6);
+}
+/* mensagem vermelha abaixo do campo */
+body:where(:has(> .estrelas)) .erro {
+  min-height: 1.2em;
+  font-size: 0.9rem;
+  color: #ff0000;
+}
+body:where(:has(> .estrelas)) #sucesso {
+  min-height: 1.2em;
+  margin: 0;
+  text-align: center;
+  color: #7CFC00;
+}
+body:where(:has(> .estrelas)) .form-login .botao {
+  align-self: center;
+}
+
+/* ==============================================================
+   PÁGINAS DO PROJETO MESSI (contato, att1, experiência, index)
+   ============================================================== */
+/* =========================================================
+CONFIGURAÇÕES GERAIS
+========================================================= */
+body:where(:not(:has(> .estrelas))) {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+/* =========================================================
+PÁGINA DE CONTATO
+========================================================= */
+/* ==========================================================================
+RESET & VARIÁVEIS GLOBAIS
+========================================================================== */
+body:where(:not(:has(> .estrelas))),
+body:where(:not(:has(> .estrelas))) * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+:root {
+  --primary-blue: #08132b;
+  --secondary-blue: #0f2347;
+  --glass-bg: rgba(255, 255, 255, 0.07);
+  --glass-border: rgba(255, 255, 255, 0.15);
+  --glass-input: rgba(255, 255, 255, 0.12);
+  --text-white: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.8);
+  --font-family: 'Montserrat', sans-serif;
+}
+body.pagina-contato {
+  font-family: var(--font-family);
+  background-color: var(--primary-blue);
+  background-image:
+  radial-gradient(circle at 80% 30%, rgba(37, 99, 235, 0.25) 0%, transparent 50%),
+  radial-gradient(circle at 20% 80%, rgba(29, 78, 216, 0.2) 0%, transparent 50%),
+  linear-gradient(135deg, #050c1e 0%, #0c1b3a 50%, #060e22 100%);
+  background-attachment: fixed;
+  color: var(--text-white);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+.container-contato {
+  width: 100%;
+  max-width: 1450px;
+  min-height: 100vh;
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  box-sizing: border-box;
+}
+/* ==========================================================================
+FORMULÁRIO (ESQUERDA)
+========================================================================== */
+.secao-formulario {
+  flex: 1;
+  min-width: 0;
+  max-width: 480px;
+  z-index: 10;
+}
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 30px 35px;
+  box-shadow:
+  0 15px 35px rgba(0, 0, 0, 0.5),
+  inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.messi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+}
+.cabecalho-form h1 {
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.cabecalho-form h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #60a5fa;
+  margin-top: 4px;
+}
+.cabecalho-form p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+  margin-bottom: 20px;
+}
+.form-contato .campo {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.form-contato label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.form-contato input,
+.form-contato textarea,
+.form-contato select {
+  width: 100%;
+  padding: 11px 14px;
+  background: var(--glass-input);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+.form-contato input::placeholder,
+.form-contato textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+.form-contato input:focus,
+.form-contato textarea:focus,
+.form-contato select:focus {
+  border-color: #93c5fd;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 10px rgba(147, 197, 253, 0.3);
+}
+.form-contato select {
+  cursor: pointer;
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ffffff' viewBox='0 0 16 16'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>");
+  background-repeat: no-repeat;
+  background-position: calc(100% - 15px) center;
+}
+.form-contato select option {
+  background-color: #08132b;
+  color: #ffffff;
+}
+.botoes-contato {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.btn-enviar {
+  font-family: var(--font-family);
+  width: 100%;
+  padding: 13px 0;
+  border: none;
+  border-radius: 25px;
+  background: #ffffff;
+  color: #08132b;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn-enviar:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.25);
+}
+/* Corrigido: Texto "Voltar ao início" com alto contraste */
+.pagina-contato .botao-voltar {
+  color: #ffffff;
+  opacity: 0.85;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+.pagina-contato .botao-voltar:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+/* ==========================================================================
+SEÇÃO MESSI & HE'S HOME (DIREITA)
+========================================================================== */
+/* Contentor da Imagem do Messi ancorado ao fundo */
+/* Gradiente na base para suavizar a borda inferior da imagem */
+/* Foto ampliada; object-fit mantém as proporções. */
+/*=========================================
+PÁGINA ATT1
+========================================================= */
+.pagina-att1 {
+  background: #0057b8;
+  color: #000;
+}
+.pagina-att1 .tela {
+  min-height: 100vh;
+  padding: 30px;
+}
+.pagina-att1 .conteudo {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px;
+  background: rgb(135, 6, 38);
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+/* ----- Título ----- */
+.pagina-att1 .texto {
+  margin-bottom: 25px;
+  padding: 10px;
+  text-align: center;
+  color: #111;
+  background: #ffd700;
+  border-radius: 8px;
+}
+.pagina-att1 .texto h1 {
+  margin: 0;
+  font-size: 38px;
+}
+/* ----- Títulos das conquistas ----- */
+.pagina-att1 .titulo-conquistas {
+  display: block;
+  margin: 30px 0 15px;
+  padding-bottom: 5px;
+  font-size: 23px;
+  color: white;
+  border-bottom: 2px solid #ffd700;
+}
+/* ----- Imagem do Messi ----- */
+.pagina-att1 .messi {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: 300px;
+  margin: 0 auto 30px;
+  object-fit: contain;
+}
+/* ----- Textos ----- */
+.pagina-att1 .textoo {
+  line-height: 1.6;
+}
+.pagina-att1 .textoo h2 {
+  font-size: 20px;
+  font-weight: normal;
+  color: white;
+}
+.pagina-att1 .textoo b {
+  font-weight: bold;
+  color: white;
+}
+/* ----- Competências ----- */
+.pagina-att1 .competencias {
+  margin: 10px 0 20px;
+  padding-left: 25px;
+  color: white;
+}
+.pagina-att1 .competencias li {
+  margin-bottom: 8px;
+}
+/* ----- Vídeo ----- */
+.pagina-att1 .video {
+  margin-top: 35px;
+  text-align: center;
+  color: white;
+}
+.pagina-att1 .video iframe {
+  width: 100%;
+  max-width: 700px;
+  height: 350px;
+  border: none;
+  border-radius: 10px;
+}
+/* ----- Tabela ----- */
+.pagina-att1 .tabela {
+  width: 100%;
+  margin-top: 30px;
+  border-collapse: collapse;
+  background: rgba(225, 22, 22, 0.18);
+}
+.pagina-att1 .tabela th {
+  background: #ffd700;
+  color: #111;
+}
+.pagina-att1 .tabela th,
+.pagina-att1 .tabela td {
+  padding: 12px;
+  border: 2px solid #ffd700;
+  text-align: center;
+}
+.pagina-att1 .tabela td {
+  color: white;
+}
+.pagina-att1 .tabela a {
+  color: white;
+  word-break: break-all;
+}
+.pagina-att1 .tabela a:hover {
+  color: #ffd700;
+}
+/* ----- Botão ----- */
+.pagina-att1 .botao {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  margin: 30px auto;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  background: #ffd700;
+  color: #111;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+.pagina-att1 .botao:hover {
+  background: white;
+  transform: scale(1.05);
+}
+/* =========================================================
+PÁGINA EXPERIÊNCIA
+========================================================= */
+.pagina-experiencia {
+  color: #111;
+}
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+.pagina-experiencia .botao-voltar {
+  display: inline-block;
+  margin: 20px;
+  padding: 10px 20px;
+  background-color: #75aadb;
+  color: rgb(0, 0, 0);
+  text-decoration: none;
+  border-radius: 8px;
+  font-family: Arial, sans-serif;
+}
+.pagina-experiencia .botao-voltar:hover {
+  background-color:#75aadb;
+}
+/* ----- Tela ----- */
+.pagina-experiencia .tela {
+  min-height: 100vh;
+  padding: 30px;
+  background: linear-gradient(
+  to bottom,
+  #75aadb 0%,
+  #75aadb 18%,
+  #fff 18%,
+  #fff 82%,
+  #75aadb 82%,
+  #75aadb 100%
+  );
+}
+/* ----- Conteúdo ----- */
+.pagina-experiencia .conteudo {
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+/* ----- Títulos ----- */
+.pagina-experiencia .texto,
+.pagina-experiencia .textoi {
+  margin-bottom: 25px;
+  padding: 12px;
+  text-align: center;
+  background: #75aadb;
+  border: 3px solid white;
+  border-radius: 8px;
+}
+.pagina-experiencia .texto h1 {
+  margin: 0;
+  font-size: 38px;
+}
+.pagina-experiencia .textoi h2 {
+  margin: 0;
+  font-size: 30px;
+}
+/* ----- Texto ----- */
+.pagina-experiencia .textoo {
+  line-height: 1.6;
+  text-align: center;
+}
+.pagina-experiencia .textoo h2 {
+  font-size: 20px;
+  font-weight: normal;
+}
+/* ----- Galeria ----- */
+.pagina-experiencia .galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  max-width: 900px;
+  margin: auto;
+}
+.pagina-experiencia .galeria a {
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  color: #111;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+.pagina-experiencia .galeria a:hover {
+  background: #e8f3fc;
+  transform: scale(1.05);
+}
+.pagina-experiencia .galeria img {
+  display: block;
+  width: 100%;
+  max-width: 180px;
+  height: 160px;
+  margin: auto;
+  object-fit: contain;
+}
+.pagina-experiencia .times h1 {
+  margin-top: 10px;
+  font-size: 22px;
+}
+/* =========================================================
+PÁGINA INDEX
+========================================================= */
+.pagina-index {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: black;
+  color: white;
+}
+/* ----- Header ----- */
+.pagina-index .header {
+  padding: 15px 0;
+  text-align: center;
+  background-color: #393232;
+}
+.pagina-index .header h1 {
+  margin: 0;
+  font-size: 24px;
+}
+/* ----- Área principal ----- */
+.pagina-index .content-wrapper {
+  display: flex;
+  flex-direction: row;
+  width: 90%;
+  max-width: 1200px;
+  margin: 30px auto;
+  gap: 20px;
+  flex-grow: 1;
+}
+/* ----- Conteúdo principal ----- */
+.pagina-index main {
+  flex: 1;
+  padding: 20px;
+  background-color: #393232;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+/* ----- Informações ----- */
+.pagina-index .perfil-info {
+  margin: 0 0 20px;
+  font-size: 18px;
+  line-height: 1.8;
+}
+.pagina-index .info-label {
+  color: #ff9f43;
+  font-weight: bold;
+}
+/* ----- Menu ----- */
+.pagina-index nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pagina-index nav a {
+  padding: 10px;
+  background-color: #2b2525;
+  border-radius: 5px;
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+}
+.pagina-index nav a:hover {
+  background-color: #1e1a1a;
+  text-decoration: underline;
+}
+/* ----- Aside ----- */
+.pagina-index aside {
+  width: 250px;
+  padding: 20px;
+  background-color: #393232;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.pagina-index aside a {
+  display: block;
+  margin-bottom: 10px;
+  color: #ff9f43;
+  font-weight: bold;
+  text-decoration: none;
+}
+.pagina-index aside a:hover {
+  text-decoration: underline;
+}
+/* ----- Footer ----- */
+.pagina-index .footer {
+  padding: 15px 0;
+  text-align: center;
+  background-color: #393232;
+}
+.pagina-index .footer p {
+  margin: 0;
+  font-size: 16px;
+}
+/* =========================================================
+RESPONSIVIDADE — TABLETS E CELULARES
+========================================================= */
+@media (max-width: 1024px) {
+.container-contato {
+    flex-direction: column-reverse;
+    justify-content: center;
+    padding: 40px 20px 30px;
+    gap: 30px;
+  }
+.secao-formulario {
+    flex: none;
+    width: 100%;
+    max-width: 600px;
+  }
+}
+@media (max-width: 800px) {
+.pagina-experiencia .galeria {
+    grid-template-columns: repeat(2, 1fr);
+  }
+.pagina-contato .titulo-contato { text-align: center; }
+.pagina-contato .titulo-contato h1 { font-size: 40px; }
+.pagina-contato .titulo-contato h2 { font-size: 26px; }
+.pagina-contato .form-contato { width: 100%; }
+}
+@media (max-width: 768px) {
+.pagina-index .content-wrapper { flex-direction: column; }
+.pagina-index aside { width: auto; }
+}
+@media (max-width: 600px) {
+.container-contato { padding: 25px 15px; }
+.pagina-att1 .tela,
+.pagina-experiencia .tela { padding: 15px; }
+.pagina-att1 .conteudo,
+.pagina-experiencia .conteudo { padding: 20px; }
+.pagina-att1 .texto h1,
+.pagina-experiencia .texto h1 { font-size: 30px; }
+.pagina-att1 .video iframe { height: auto; aspect-ratio: 16 / 9; }
+.pagina-att1 .tabela th,
+.pagina-att1 .tabela td { padding: 6px; overflow-wrap: anywhere; }
+.pagina-experiencia .galeria { grid-template-columns: 1fr; }
+.pagina-experiencia .textoi h2 { font-size: 25px; }
+.pagina-experiencia .logo {
+    position: static;
+    display: block;
+    margin: 15px auto;
+  }
+}
+@media (max-width: 500px) {
+.pagina-contato .titulo-contato h1 { font-size: 34px; }
+.pagina-contato .titulo-contato h2 { font-size: 23px; }
+.pagina-contato .titulo-contato p { font-size: 16px; }
+}
+@media (max-width: 480px) {
+.glass-card { padding: 25px 20px; }
+.cabecalho-form h1 { font-size: 2.2rem; }
+}
+/* =========================================================
+   CONTATO — FOTO MAIOR E TÍTULO PRÓXIMO
+   O recorte visual remove o espaço transparente superior
+   do PNG original, sem deformar a imagem.
+========================================================= */
+.pagina-contato .secao-messi {
+  flex: 1.6;
+  min-width: 0;
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 30px 0;
+}
+.pagina-contato .titulo-hes-home {
+  position: relative;
+  top: auto;
+  text-align: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.pagina-contato .subtitulo {
+  display: block;
+  margin-bottom: 8px;
+  font-size: clamp(1rem, 1.5vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: rgba(255, 255, 255, 0.9);
+}
+.pagina-contato .palavra-home {
+  font-size: clamp(3.2rem, 6.5vw, 6rem);
+  font-weight: 900;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: #ffffff;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.pagina-contato .bola-o {
+  display: inline-block;
+  margin: 0 4px;
+  font-size: 0.82em;
+  vertical-align: baseline;
+}
+.pagina-contato .wrapper-messi {
+  position: relative;
+  bottom: auto;
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 2;
+}
+.pagina-contato .wrapper-messi::after {
+  content: none;
+}
+.pagina-contato .foto-messi {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  height: auto;
+  max-height: none;
+  aspect-ratio: 495 / 345;
+  object-fit: cover;
+  object-position: center bottom;
+  filter: drop-shadow(0 -5px 20px rgba(0, 0, 0, 0.35));
+  /* Suaviza a borda inferior sem criar uma faixa de outra cor. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+}
+@media (max-width: 1024px) {
+.pagina-contato .secao-messi {
+    flex: none;
+    max-width: 720px;
+    gap: 18px;
+    padding: 10px 0 0;
+  }
+.pagina-contato .palavra-home { font-size: clamp(3.2rem, 10vw, 5rem); }
+}
+@media (max-width: 600px) {
+.pagina-contato .secao-messi { gap: 12px; }
+.pagina-contato .palavra-home { font-size: clamp(2.6rem, 12vw, 4rem); }
+.pagina-contato .subtitulo { font-size: 1rem; letter-spacing: 4px; }
+}
+  /* ===== Card clicável ===== */
+      .cartao {
+        cursor: pointer;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .cartao:hover,
+      .cartao:focus-visible {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 10px 28px rgba(255, 170, 0, 0.45);
+        outline: none;
+      }
+
+      /* ===== Fundo escuro ao abrir ===== */
+      .cartao-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(0, 0, 0, 0.8);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      .cartao-overlay.aberto {
+        opacity: 1;
+      }
+
+      /* ===== Card aumentado ===== */
+      .cartao-overlay .cartao-expandido {
+        position: relative;
+        width: min(92vw, 680px);
+        max-height: 92vh;
+        overflow-y: auto;
+        margin: 0;
+        cursor: default;
+        transform: scale(0.6);
+        transition: transform 0.3s ease;
+        box-shadow: 0 0 40px rgba(255, 170, 0, 0.6);
+      }
+      .cartao-overlay.aberto .cartao-expandido {
+        transform: scale(1);
+      }
+      .cartao-overlay .cartao-expandido:hover {
+        transform: scale(1);
+      }
+      .cartao-expandido .foto {
+        height: auto !important;
+        max-height: 55vh;
+      }
+      .cartao-expandido .foto img {
+        width: 100%;
+        height: auto;
+        max-height: 55vh;
+        object-fit: contain;
+      }
+      .cartao-expandido iframe {
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 16 / 9 !important;
+      }
+      .cartao-expandido h3 {
+        font-size: 2rem;
+      }
+      .cartao-expandido h4 {
+        font-size: 1.2rem;
+      }
+      .cartao-expandido p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      /* ===== Botão fechar ===== */
+      .cartao-fechar {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 50%;
+        background: #ff7a00;
+        color: #fff;
+        font-size: 1.4rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .cartao-fechar:hover {
+        background: #ffb300;
+      }
+
+      

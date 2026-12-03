@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dragon Ball - Universo sem Limites</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <style>
+      /* ===== Card clicável ===== */
+      .cartao {
+        cursor: pointer;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .cartao:hover,
+      .cartao:focus-visible {
+        transform: translateY(-6px) scale(1.03);
+        box-shadow: 0 10px 28px rgba(255, 170, 0, 0.45);
+        outline: none;
+      }
+
+      /* ===== Fundo escuro ao abrir ===== */
+      .cartao-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background: rgba(0, 0, 0, 0.8);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      .cartao-overlay.aberto {
+        opacity: 1;
+      }
+
+      /* ===== Card aumentado ===== */
+      .cartao-overlay .cartao-expandido {
+        position: relative;
+        width: min(92vw, 680px);
+        max-height: 92vh;
+        overflow-y: auto;
+        margin: 0;
+        cursor: default;
+        transform: scale(0.6);
+        transition: transform 0.3s ease;
+        box-shadow: 0 0 40px rgba(255, 170, 0, 0.6);
+      }
+      .cartao-overlay.aberto .cartao-expandido {
+        transform: scale(1);
+      }
+      .cartao-overlay .cartao-expandido:hover {
+        transform: scale(1);
+      }
+      .cartao-expandido .foto {
+        height: auto !important;
+        max-height: 55vh;
+      }
+      .cartao-expandido .foto img {
+        width: 100%;
+        height: auto;
+        max-height: 55vh;
+        object-fit: contain;
+      }
+      .cartao-expandido iframe {
+        height: auto !important;
+        min-height: 0 !important;
+        aspect-ratio: 16 / 9 !important;
+      }
+      .cartao-expandido h3 {
+        font-size: 2rem;
+      }
+      .cartao-expandido h4 {
+        font-size: 1.2rem;
+      }
+      .cartao-expandido p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+      }
+
+      /* ===== Texto extra (só aparece no card aumentado) ===== */
+      .texto-extra {
+        display: none;
+      }
+      .cartao-expandido .texto-extra {
+        display: block;
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 2px solid rgba(255, 170, 0, 0.6);
+        text-align: left;
+      }
+      .cartao-expandido .texto-extra h5 {
+        margin: 0 0 8px;
+        font-size: 1.3rem;
+        color: #ffb300;
+      }
+
+      /* ===== Botão fechar ===== */
+      .cartao-fechar {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        z-index: 2;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 50%;
+        background: #ff7a00;
+        color: #fff;
+        font-size: 1.4rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+      .cartao-fechar:hover {
+        background: #ffb300;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="estrelas"></div>
+
+    <header id="topo">
+      <img
+        src="imagens/Universo%20Sem%20Limites_%20Goku,%20Shenron%20e%20Vegeta.png"
+        alt="Dragon Ball - Universo sem Limites"
+        onerror="this.style.display = 'none'"
+      />
+      <h1 class="so-leitor">Dragon Ball - Universo sem Limites</h1>
+      <script src="musica.js" defer></script>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#personagens">Personagens</a></li>
+        <li><a href="#arcos">Arcos</a></li>
+        <li><a href="att1cc.html"> Atividade 1</a></li>
+         <li><a href="atividade2.html"> Atividade 2</a></li>
+        <li><a href="atividade3.html"> Atividade 3</a></li>
+        <li><a href="atividade4.html"> Atividade 4</a></li>
+        <li><a href="atividade5.html"> Atividade 5</a></li>
+        <li><a href="atividade6.html"> Atividade 6</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- DRAGÃO: coloque sua imagem (PNG com fundo transparente) em imagens/dragao.png -->
+      <div class="dragao" aria-hidden="true">
+        <img
+          src="imagens/Animação de Goku no Nimbus.gif"
+          alt=""
+          onerror="this.style.display = 'none'"
+        />
+      </div>
+
+      <!-- GOKU FLUTUANDO NA TELA -->
+      <div class="goku-flutuando">
+        <img
+          src="imagens/output-onlinegiftools.gif"
+          alt="Goku flutuando e liberando KI"
+        />
+      </div>
+
+      <!-- GOHAN FIXO NO CANTO DA TELA -->
+      <div class="gohan-flutuando">
+        <img
+          src="imagens/Transformação Super Saiyajin em Nove Quadros.gif"
+          alt="Gohan se transformando em Super Saiyajin"
+        />
+      </div>
+
+      <section id="personagens">
+        <h2 class="titulo-personagens">
+          Personagens Lendários
+          <img
+            class="esferas-pequenas"
+            src="imagens/4jwv88w2csrmy0d22grv8544k8_preview_0.gif"
+            alt=""
+          />
+        </h2>
+        <div class="grade">
+          <article class="cartao">
+            <div class="foto">
+              <img
+                src="imagens/4a6e95c93253624387668e4a73ba077d.jpg"
+                alt="Goku"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <h3>Goku</h3>
+            <h4>O Guerreiro Saiyajin</h4>
+            <p>
+              Goku é o protagonista da nossa história, um guerreiro com um
+              coração puro e um poder incomparável.
+            </p>
+            <p>
+              Sempre em busca de se tornar mais forte, ele protege seus amigos e
+              desafia seus próprios limites.
+            </p>
+            <div class="texto-extra">
+              <h5>Mais sobre Goku</h5>
+              <p>
+                Nascido como Kakaroto, Goku foi enviado à Terra ainda bebê para
+                conquistar o planeta. Uma pancada na cabeça apagou sua missão, e
+                ele foi criado pelo vovô Gohan, que lhe ensinou o valor da
+                bondade e do respeito.
+              </p>
+              <p>
+                Treinou com o Mestre Kame e com o Senhor Kaioh, aprendeu o
+                Kamehameha e a Genki Dama, e ao longo da jornada alcançou
+                formas como Super Saiyajin, Super Saiyajin God, Blue e Ultra
+                Instinto.
+              </p>
+              <p>
+                Casado com Chichi e pai de Gohan e Goten, Goku vive para lutar
+                contra adversários fortes, mas nunca esquece de proteger quem
+                ama.
+              </p>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="foto">
+              <img
+                src="imagens/blob_fmmq.png"
+                alt="Vegeta"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <h3>Vegeta</h3>
+            <h4>O Príncipe Saiyajin</h4>
+            <p>
+              Vegeta é um príncipe orgulhoso, determinado a ser o mais forte do
+              universo.
+            </p>
+            <p>
+              Mesmo com um passado de rivalidade, ele se torna um grande aliado
+              na luta pelo bem.
+            </p>
+            <div class="texto-extra">
+              <h5>Mais sobre Vegeta</h5>
+              <p>
+                Príncipe da raça Saiyajin, Vegeta viu seu planeta ser destruído
+                por Freeza e cresceu movido por orgulho e pelo desejo de ser o
+                guerreiro mais forte do universo.
+              </p>
+              <p>
+                Chegou à Terra como vilão, mas acabou formando uma família com
+                Bulma, de quem teve Trunks e Bulla. Seus golpes mais famosos
+                são o Galick Ho e o Final Flash.
+              </p>
+              <p>
+                A rivalidade com Goku o empurrou a treinar sem parar, até
+                alcançar o Super Saiyajin Blue e o Ultra Ego.
+              </p>
+            </div>
+          </article>
+
+          <article class="cartao">
+            <div class="foto">
+              <img
+                src="imagens/4F546YH455DHZAJS6HEASBYTDM.jpg"
+                alt="Gohan"
+                onerror="this.style.display = 'none'"
+              />
+            </div>
+            <h3>Gohan</h3>
+            <h4>O Herdeiro Saiyajin</h4>
+            <p>
+              Gohan é o filho de Goku, um guerreiro de coração gentil que guarda
+              um poder enorme dentro de si.
+            </p>
+            <p>
+              Quando seus amigos estão em perigo, ele desperta uma força que
+              surpreende até os maiores inimigos.
+            </p>
+            <div class="texto-extra">
+              <h5>Mais sobre Gohan</h5>
+              <p>
+                Primeiro filho de Goku, Gohan foi treinado por Piccolo ainda
+                criança e desenvolveu um poder escondido que só aparece quando
+                ele se sente ameaçado ou vê alguém querido em perigo.
+              </p>
+              <p>
+                Seu momento mais marcante foi contra Cell, ao se transformar em
+                Super Saiyajin 2 e vencer com um Kamehameha ao lado do espírito
+                do pai.
+              </p>
+              <p>
+                Estudioso e gentil, ele se casou com Videl, é pai de Pan e
+                também atua como o Grande Saiyaman, o herói da cidade.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="arcos">
+        <h2><span class="esfera"></span>Arcos Épicos</h2>
+        <div class="grade">
+          <!-- CARD 1: DB Z (agora no lugar do Clássico) -->
+          <article class="cartao">
+            <div class="foto">
+              <iframe
+                class="video-db"
+                src="https://www.youtube.com/embed/yXBw6YJB3uE?si=UGgXGAbZiZ6ei6Sm"
+                title="Dragon Ball Z"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                style="width: 100%; height: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; display: block"
+              ></iframe>
+            </div>
+            <h3>DB Z</h3>
+            <h4>A Era dos Guerreiros Z</h4>
+            <p>
+              Goku descobre suas origens Saiyajins e a Terra passa a ser alvo de
+              inimigos como Freeza, Cell e Majin Buu.
+            </p>
+            <p>
+              Batalhas épicas e transformações lendárias, como o Super Saiyajin,
+              marcam a fase mais icônica da saga.
+            </p>
+            <div class="texto-extra">
+              <h5>Mais sobre DB Z</h5>
+              <p>
+                A história começa com a chegada de Raditz e segue pelas sagas
+                Saiyajin, Freeza em Namekusei, Androides e Cell, e Majin Buu,
+                sempre com ameaças maiores que as anteriores.
+              </p>
+              <p>
+                É aqui que Goku se torna Super Saiyajin pela primeira vez,
+                durante a luta contra Freeza, um dos momentos mais lembrados
+                por quem acompanha Dragon Ball.
+              </p>
+              <p>
+                O arco também traz a Genki Dama, a fusão e o crescimento de
+                Gohan, Vegeta e Trunks como guerreiros.
+              </p>
+            </div>
+          </article>
+
+          <!-- CARD 2: DB GT (agora no lugar do Z) -->
+          <article class="cartao">
+            <div class="foto">
+              <iframe
+                class="video-db"
+                src="https://www.youtube.com/embed/3n3itDDgmQQ?si=NshVucRW2FALbOgK"
+                title="Dragon Ball GT"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                style="width: 100%; height: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; display: block"
+              ></iframe>
+            </div>
+            <h3>DB GT</h3>
+            <h4>A Busca pelas Esferas Negras</h4>
+            <p>
+              Um desejo de Pilaf transforma Goku em criança e o lança numa
+              jornada pelo espaço ao lado de Trunks e Pan.
+            </p>
+            <p>
+              Eles precisam reunir as Esferas do Dragão Negras antes que a
+              Terra seja destruída, enfrentando vilões como Baby e Super 17.
+            </p>
+            <div class="texto-extra">
+              <h5>Mais sobre DB GT</h5>
+              <p>
+                Dragon Ball GT foi produzida pela Toei Animation e estreou em
+                1996, trazendo uma aventura espacial mais leve no começo e mais
+                sombria ao longo da série.
+              </p>
+              <p>
+                A saga passa pelos vilões Baby, Super 17 e pelos Dragões das
+                Sombras, e apresenta o Super Saiyajin 4, uma forma de poder
+                primitivo e visual selvagem.
+              </p>
+              <p>
+                A série não é considerada canônica, mas virou querida por
+                muitos fãs pelo carisma de Pan, Trunks e do Goku criança.
+              </p>
+            </div>
+          </article>
+
+          <!-- CARD 3: DB Super -->
+          <article class="cartao">
+            <div class="foto">
+              <iframe
+                class="video-db"
+                src="https://www.youtube.com/embed/JQtIATMIpu8?si=40gEAW6cmd8rhBuv"
+                title="Dragon Ball Super"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                style="width: 100%; height: 100%; min-height: 200px; aspect-ratio: 16 / 9; border: 0; display: block"
+              ></iframe>
+            </div>
+            <h3>DB Super</h3>
+            <h4>Novos Universos, Novos Limites</h4>
+            <p>
+              Deuses da Destruição, novas formas divinas e o Torneio do Poder
+              mostram que o multiverso é muito maior do que se imaginava.
+            </p>
+            <p>
+              Goku e Vegeta superam seus limites para proteger tudo o que amam.
+            </p>
+            <div class="texto-extra">
+              <h5>Mais sobre DB Super</h5>
+              <p>
+                A série apresenta Bills, o Deus da Destruição, e seu mestre
+                Whis, que ensinam aos heróis que existem poderes muito além do
+                que eles conheciam.
+              </p>
+              <p>
+                O ponto alto é o Torneio do Poder, onde guerreiros de vários
+                universos lutam para não serem apagados por Zeno, o rei de tudo.
+              </p>
+              <p>
+                Nele, Goku desperta o Ultra Instinto e enfrenta Jiren, em uma
+                das lutas mais intensas de toda a franquia.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer id="rodape">
+    
+    </footer>
+
+    <script>
+      (function () {
+        var cartoes = document.querySelectorAll(".cartao");
+        var overlay = null;
+
+        function fechar() {
+          if (!overlay) return;
+          var el = overlay;
+          overlay = null;
+          el.classList.remove("aberto");
+          setTimeout(function () {
+            el.remove();
+          }, 250);
+          document.body.style.overflow = "";
+        }
+
+        function abrir(cartao) {
+          if (overlay) return;
+
+          var clone = cartao.cloneNode(true);
+          clone.classList.add("cartao-expandido");
+          clone.removeAttribute("tabindex");
+          clone.removeAttribute("role");
+
+          var botao = document.createElement("button");
+          botao.className = "cartao-fechar";
+          botao.type = "button";
+          botao.setAttribute("aria-label", "Fechar");
+          botao.innerHTML = "&times;";
+          botao.addEventListener("click", fechar);
+          clone.insertBefore(botao, clone.firstChild);
+
+          overlay = document.createElement("div");
+          overlay.className = "cartao-overlay";
+          overlay.appendChild(clone);
+
+          // clicar fora do card fecha
+          overlay.addEventListener("click", function (e) {
+            if (e.target === overlay) fechar();
+          });
+
+          document.body.appendChild(overlay);
+          document.body.style.overflow = "hidden";
+          requestAnimationFrame(function () {
+            overlay.classList.add("aberto");
+          });
+        }
+
+        cartoes.forEach(function (c) {
+          c.setAttribute("tabindex", "0");
+          c.setAttribute("role", "button");
+          c.addEventListener("click", function () {
+            abrir(c);
+          });
+          c.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              abrir(c);
+            }
+          });
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") fechar();
+        });
+      })();
+    </script>
+  </body>
+</html>

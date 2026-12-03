@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atividade 3 - Fusão de Poder</title>
+    <link rel="stylesheet" href="estilo.css" />
+
+    <script src="atividade3.js" defer></script>
+  </head>
+  <body>
+    <div class="estrelas"></div>
+
+    <header id="topo">
+      <img
+        src="imagens/Universo%20Sem%20Limites_%20Goku,%20Shenron%20e%20Vegeta.png"
+        alt="Dragon Ball - Universo sem Limites"
+        onerror="this.style.display = 'none'"
+      />
+      <h1 class="so-leitor">Dragon Ball - Universo sem Limites</h1>
+      <script src="musica.js" defer></script>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#personagens">Personagens</a></li>
+        <li><a href="#arcos">Arcos</a></li>
+        <li><a href="att1cc.html"> Atividade 1</a></li>
+        <li><a href="atividade2.html"> Atividade 2</a></li>
+        <li><a href="atividade3.html"> Atividade 3</a></li>
+        <li><a href="atividade4.html"> Atividade 4</a></li>
+        <li><a href="atividade5.html"> Atividade 5</a></li>
+        <li><a href="atividade6.html"> Atividade 6</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-fusao">
+      <h2><span class="esfera"></span>Fusão de Poder</h2>
+      <p class="intro">
+        Escolha o tipo de fusão e descubra a força combinada dos guerreiros!
+      </p>
+
+      <div class="fusoes">
+        <!-- CONTAINER 1: FUSÃO DE DUPLA (esquerda) -->
+        <section class="painel" id="fusaoDupla">
+          <h3>🤝 Fusão de Dupla</h3>
+          <ol class="passos">
+            <li>Clique no botão abaixo.</li>
+            <li>Digite o nível de poder do primeiro guerreiro.</li>
+            <li>Digite o nível de poder do segundo guerreiro.</li>
+            <li>O poder combinado aparece na lente do scouter.</li>
+          </ol>
+
+          <button class="botao" id="btnDupla">⚡ Fundir dupla</button>
+
+          <figure class="scouter">
+            <div class="scouter-img">
+              <img
+                src="imagens/vegeta-scouter.png"
+                alt="Guerreiro com scouter vermelho"
+              />
+              <div class="lente">
+                <span class="lente-valor" id="resultadoDupla">---</span>
+              </div>
+            </div>
+            <figcaption id="listaDupla">Nenhuma leitura ainda.</figcaption>
+          </figure>
+        </section>
+
+        <!-- CONTAINER 2: GENKI DAMA DE PODERES (direita) -->
+        <section class="painel" id="genkiDama">
+          <h3>🌍 Genki Dama de Poderes</h3>
+          <ol class="passos">
+            <li>Clique no botão abaixo.</li>
+            <li>Digite o nível de poder de cada guerreiro, um de cada vez.</li>
+            <li>
+              Digite <strong>s</strong> quando quiser parar de informar valores.
+            </li>
+            <li>O poder combinado aparece na lente do scouter.</li>
+          </ol>
+
+          <button class="botao" id="btnGenki">⚡ Reunir energia</button>
+
+          <figure class="scouter">
+            <div class="scouter-img">
+              <img
+                src="imagens/download-3_hbrw.jpg"
+                alt="Guerreiro com scouter vermelho"
+              />
+              <div class="lente">
+                <span class="lente-valor" id="resultadoGenki">---</span>
+              </div>
+            </div>
+            <figcaption id="listaGenki">Nenhuma leitura ainda.</figcaption>
+          </figure>
+        </section>
+      </div>
+    </main>
+
+    <footer id="rodape">
+      <p>© 2026 - Universo sem Limites. Projeto acadêmico.</p>
+    </footer>
+  </body>
+</html>

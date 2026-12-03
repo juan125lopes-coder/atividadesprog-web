@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato - Lionel Messi</title>
+  <link rel="stylesheet" href="estilo.css" />
+  <link rel="icon" href="imagens/logodomesssi (1).png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+</head>
+<body class="pagina-contato">
+  <main class="container-contato">
+    <!-- LADO ESQUERDO: formulário -->
+    <section class="secao-formulario">
+      <div class="glass-card">
+        <header class="cabecalho-form">
+          <div class="messi-badge">
+            <span class="icone-messi">⚽</span>
+            <span class="badge-texto">Oficial</span>
+          </div>
+          <h1>Contato</h1>
+          <h2>Lionel Messi</h2>
+          <p>Entre em contato comigo para assinar contrato</p>
+        </header>
+
+        <form class="form-contato" id="form-contato" method="post">
+          <div class="campo">
+            <label for="nomePessoa">Nome</label>
+            <input type="text" id="nomePessoa" name="nomePessoa" placeholder="Seu nome completo" autocomplete="name" maxlength="120" required />
+          </div>
+
+          <div class="campo">
+            <label for="Email">E-mail</label>
+            <input type="email" id="Email" name="Email" placeholder="seu@email.com" autocomplete="email" maxlength="254" aria-describedby="aviso-email" required />
+            <small id="aviso-email">A confirmação será enviada para este e-mail.</small>
+          </div>
+
+          <div class="campo">
+            <label for="Telefone">Telefone</label>
+            <input type="tel" id="Telefone" name="Telefone" placeholder="(00) 00000-0000" autocomplete="tel" maxlength="25" />
+          </div>
+
+          <div class="campo">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Escreva os detalhes da proposta..." rows="3" maxlength="5000"></textarea>
+          </div>
+
+          <div class="campo">
+            <label for="seleçãoselect">Você é recrutador?</label>
+            <select name="seleção" id="seleçãoselect">
+              <option value="" disabled selected>Selecione uma opção</option>
+              <option value="sim">Sim, sou recrutador / clube</option>
+              <option value="não">Não, sou fã / outro</option>
+            </select>
+          </div>
+
+          <div class="botoes-contato">
+            <button type="submit" class="btn-enviar" disabled>Enviar Proposta</button>
+            <p id="status-envio" role="status" aria-live="polite" aria-atomic="true"></p>
+            <a href="index.html" class="botao-voltar">← Voltar ao início</a>
+          </div>
+          <noscript>Ative o JavaScript para enviar a confirmação por e-mail.</noscript>
+        </form>
+      </div>
+    </section>
+
+    <!-- LADO DIREITO: título e imagem -->
+    <section class="secao-messi">
+      <div class="titulo-hes-home">
+        <span class="subtitulo">HE'S</span>
+        <h1 class="palavra-home">H<span class="bola-o">⚽</span>ME</h1>
+      </div>
+      <div class="wrapper-messi">
+        <img src="imagens/contrato.png" alt="Lionel Messi" class="foto-messi" />
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="contato.js"></script>
+</body>
+</html>
