@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atividade 6 - Login</title>
+    <link rel="stylesheet" href="estilo.css" />
+
+    <script src="atividade6.js" defer></script>
+  </head>
+  <body>
+    <div class="estrelas"></div>
+
+    <header id="topo">
+      <img
+        src="imagens/Universo%20Sem%20Limites_%20Goku,%20Shenron%20e%20Vegeta.png"
+        alt="Dragon Ball - Universo sem Limites"
+        onerror="this.style.display = 'none'"
+      />
+      <h1 class="so-leitor">Dragon Ball - Universo sem Limites</h1>
+    </header>
+
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#personagens">Personagens</a></li>
+        <li><a href="#arcos">Arcos</a></li>
+        <li><a href="att1cc.html"> Atividade 1</a></li>
+        <li><a href="atividade2.html"> Atividade 2</a></li>
+        <li><a href="atividade3.html"> Atividade 3</a></li>
+        <li><a href="atividade4.html"> Atividade 4</a></li>
+        <li><a href="atividade5.html"> Atividade 5</a></li>
+        <li><a href="atividade6.html"> Atividade 6</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h2><span class="esfera"></span>Login</h2>
+      <p class="intro">Entre para acessar o Universo sem Limites.</p>
+
+      <form id="formLogin" class="form-login" novalidate>
+        <div class="grupo">
+          <label for="email">E-mail</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="seuemail@exemplo.com"
+            autocomplete="email"
+          />
+          <span class="erro" id="erroEmail" aria-live="polite"></span>
+        </div>
+
+        <div class="grupo">
+          <label for="senha">Senha</label>
+          <input
+            type="password"
+            id="senha"
+            placeholder="Digite sua senha"
+            autocomplete="current-password"
+          />
+          <span class="erro" id="erroSenha" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="botao" id="btnEntrar">Entrar</button>
+      </form>
+    </main>
+
+    <footer id="rodape">
+      <p>© 2026 - Universo sem Limites. Projeto acadêmico.</p>
+      <a href="index.html">
+        <button type="submit" class="botao" id="btnEntrar">colta ao inicio</button>
+        <p id="sucesso" aria-live="polite"></p>
+      </a>
+    </footer>
+  </body>
+</html>

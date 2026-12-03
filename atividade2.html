@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Atividade 2 - Níveis de Poder</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <style>
+      /* ===== TAMANHOS IRREGULARES DAS CAIXAS ===== */
+      /* A área (largura x altura) cresce a cada forma, mas o formato varia */
+      #niveis #caixa1 {
+        width: 150px;
+        height: 170px;
+      }
+      #niveis #caixa2 {
+        width: 190px;
+        height: 160px;
+      }
+      #niveis #caixa3 {
+        width: 180px;
+        height: 230px;
+      }
+      #niveis #caixa4 {
+        width: 250px;
+        height: 190px;
+      }
+      #niveis #caixa5 {
+        width: 220px;
+        height: 270px;
+      }
+      #niveis #caixa6 {
+        width: 300px;
+        height: 220px;
+      }
+      #niveis #caixa7 {
+        width: 260px;
+        height: 300px;
+      }
+      #niveis #caixa8 {
+        width: 340px;
+        height: 260px;
+      }
+      #niveis #caixa9 {
+        width: 300px;
+        height: 340px;
+      }
+      #niveis .caixa {
+        max-width: 100%;
+      }
+
+      /* ===== AURA DE CADA FORMA ===== */
+      #niveis .caixa {
+        --aura: #cfd8dc;
+        box-shadow: 0 0 12px 2px var(--aura);
+        animation: pulsar-aura 2.4s ease-in-out infinite;
+        transition: box-shadow 0.3s ease;
+      }
+      #caixa1 {
+        --aura: #cfd8dc;
+      }
+      #caixa2 {
+        --aura: #ff2d2d;
+      }
+      #caixa3 {
+        --aura: #ffd400;
+      }
+      #caixa4 {
+        --aura: #fff176;
+      }
+      #caixa5 {
+        --aura: #ffab00;
+      }
+      #caixa6 {
+        --aura: #ff5722;
+      }
+      #caixa7 {
+        --aura: #ff4d6d;
+      }
+      #caixa8 {
+        --aura: #29b6f6;
+      }
+      #caixa9 {
+        --aura: #e8eef2;
+      }
+
+      @keyframes pulsar-aura {
+        0%,
+        100% {
+          box-shadow: 0 0 10px 2px var(--aura);
+        }
+        50% {
+          box-shadow: 0 0 24px 7px var(--aura);
+        }
+      }
+      @keyframes tremer {
+        0% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        20% {
+          transform: translate(-2px, 1px) rotate(-0.6deg);
+        }
+        40% {
+          transform: translate(2px, -1px) rotate(0.6deg);
+        }
+        60% {
+          transform: translate(-1px, -2px) rotate(-0.4deg);
+        }
+        80% {
+          transform: translate(1px, 2px) rotate(0.4deg);
+        }
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+      }
+      @keyframes tremer-ativa {
+        0% {
+          transform: scale(1.06) translate(0, 0);
+        }
+        25% {
+          transform: scale(1.06) translate(-2px, 1px);
+        }
+        50% {
+          transform: scale(1.06) translate(2px, -1px);
+        }
+        75% {
+          transform: scale(1.06) translate(-1px, -2px);
+        }
+        100% {
+          transform: scale(1.06) translate(0, 0);
+        }
+      }
+      #niveis .caixa:hover {
+        animation: tremer 0.35s linear infinite;
+        box-shadow: 0 0 34px 10px var(--aura);
+      }
+      #niveis .caixa.ativa {
+        animation: tremer-ativa 0.25s linear infinite;
+        box-shadow: 0 0 44px 14px var(--aura);
+        z-index: 5;
+      }
+
+      /* ===== BOTÃO TRANSFORMAR ===== */
+      .barra-transformar {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        margin: 18px 0 26px;
+      }
+      #btnTransformar {
+        padding: 12px 30px;
+        border: 0;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #ffb300, #ff6d00);
+        color: #fff;
+        font-size: 1.1rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        cursor: pointer;
+        box-shadow: 0 0 18px rgba(255, 170, 0, 0.7);
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      #btnTransformar:hover:not(:disabled) {
+        transform: scale(1.06);
+        box-shadow: 0 0 28px rgba(255, 170, 0, 1);
+      }
+      #btnTransformar:disabled {
+        opacity: 0.7;
+        cursor: wait;
+      }
+      #statusTransformar {
+        min-height: 1.4em;
+        font-size: 0.95rem;
+        opacity: 0.9;
+      }
+
+      /* ===== SCOUTER ===== */
+      .scouter {
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        min-width: 210px;
+        max-width: 260px;
+        padding: 10px 14px;
+        border: 2px solid #00ff66;
+        border-radius: 10px;
+        background: rgba(0, 35, 10, 0.92);
+        color: #7dff9b;
+        font-family: "Courier New", monospace;
+        text-align: left;
+        box-shadow: 0 0 16px rgba(0, 255, 102, 0.55);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+      }
+      .scouter.visivel {
+        opacity: 1;
+      }
+      .scouter .s-titulo {
+        font-size: 0.7rem;
+        letter-spacing: 3px;
+        opacity: 0.8;
+      }
+      .scouter .s-forma {
+        font-size: 0.95rem;
+        font-weight: bold;
+        margin: 2px 0 4px;
+      }
+      .scouter .s-num {
+        font-size: 1.5rem;
+        font-weight: bold;
+      }
+      .scouter .s-msg {
+        font-size: 0.8rem;
+        margin-top: 4px;
+        min-height: 1.1em;
+        color: #b8ffcc;
+      }
+      .scouter.alerta {
+        border-color: #ff3d3d;
+        color: #ff9a9a;
+        box-shadow: 0 0 22px rgba(255, 60, 60, 0.8);
+        animation: tremer 0.2s linear infinite;
+      }
+      .scouter.alerta .s-msg {
+        color: #ffd0d0;
+        font-weight: bold;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #niveis .caixa,
+        #niveis .caixa:hover,
+        #niveis .caixa.ativa,
+        .scouter.alerta {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="estrelas"></div>
+    <header id="topo">
+      <img
+        src="imagens/Universo%20Sem%20Limites_%20Goku,%20Shenron%20e%20Vegeta.png"
+        alt="Dragon Ball - Universo sem Limites"
+        onerror="this.style.display = 'none'"
+      />
+      <h1 class="so-leitor">Dragon Ball - Universo sem Limites</h1>
+      <script src="musica.js" defer></script>
+    </header>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#personagens">Personagens</a></li>
+        <li><a href="#arcos">Arcos</a></li>
+        <li><a href="att1cc.html"> Atividade 1</a></li>
+        <li><a href="atividade2.html"> Atividade 2</a></li>
+        <li><a href="atividade3.html"> Atividade 3</a></li>
+        <li><a href="atividade4.html"> Atividade 4</a></li>
+        <li><a href="atividade5.html"> Atividade 5</a></li>
+        <li><a href="atividade6.html"> Atividade 6</a></li>
+      </ul>
+    </nav>
+    <main>
+      <h2><span class="esfera"></span>Níveis de Poder</h2>
+      <p class="intro">
+        Nove formas, nove tamanhos: quanto maior o poder, maior a caixa.
+      </p>
+      <div class="barra-transformar">
+        <button type="button" id="btnTransformar">⚡ Transformar</button>
+        <span id="statusTransformar" aria-live="polite"
+          >Passe o mouse (ou toque) numa caixa para ligar o scouter.</span
+        >
+      </div>
+      <div class="scouter" id="scouter" aria-hidden="true">
+        <div class="s-titulo">SCOUTER</div>
+        <div class="s-forma" id="sForma"></div>
+        <div class="s-num" id="sNum">0</div>
+        <div class="s-msg" id="sMsg"></div>
+      </div>
+      <div class="area" id="niveis">
+        <!-- CARD 1 -->
+        <div class="item-card">
+          <div class="caixa" id="caixa1">
+            <span class="num">1</span>
+            <img
+              src="imagens/cd19436f5f1d3d1250905714fb5f5517.gif"
+              alt="Goku na forma base"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Forma Base</span>
+          </div>
+          <div class="info-texto">
+            <strong>Forma Base</strong>
+            <small>O começo de tudo</small>
+          </div>
+        </div>
+
+        <!-- CARD 2 -->
+        <div class="item-card">
+          <div class="caixa" id="caixa2">
+            <span class="num">2</span>
+            <img
+              src="imagens/1J2hiJI.gif"
+              alt="Goku usando Kaioken"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Kaioken</span>
+          </div>
+          <div class="info-texto">
+            <strong>Kaioken</strong>
+            <small>Poder multiplicado</small>
+          </div>
+        </div>
+
+        <!-- CARD 3 -->
+        <div class="item-card">
+          <div class="caixa" id="caixa3">
+            <span class="num">3</span>
+            <img
+              src="imagens/d43da5bf9a31126ec96f7777dbf656c9.gif"
+              alt="Goku Super Saiyajin"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Super Saiyajin</span>
+          </div>
+          <div class="info-texto">
+            <strong>Super Saiyajin</strong>
+            <small>O lendário cabelo dourado</small>
+          </div>
+        </div>
+
+        <!-- CARD 4 -->
+        <div class="item-card">
+          <div class="caixa" id="caixa4">
+            <span class="num">4</span>
+            <img
+              src="imagens/flbcohl5uzzd1.gif"
+              alt="Goku Super Saiyajin 2"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Super Saiyajin 2</span>
+          </div>
+          <div class="info-texto">
+            <strong>Super Saiyajin 2</strong>
+            <small>Faíscas de energia</small>
+          </div>
+        </div>
+
+        <!-- CARD 5 -->
+        <div class="item-card">
+          <div class="caixa" id="caixa5">
+            <span class="num">5</span>
+            <img
+              src="imagens/goku.gif"
+              alt="Goku Super Saiyajin 3"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Super Saiyajin 3</span>
+          </div>
+          <div class="info-texto">
+            <strong>Super Saiyajin 3</strong>
+            <small>Força descomunal</small>
+          </div>
+        </div>
+
+        <!-- CARD 6 (NOVO) -->
+        <div class="item-card">
+          <div class="caixa" id="caixa6">
+            <span class="num">6</span>
+            <img
+              src="imagens/besknpva475g1.gif"
+              alt="Goku Super Saiyajin 4"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Super Saiyajin 4</span>
+          </div>
+          <div class="info-texto">
+            <strong>Super Saiyajin 4</strong>
+            <small>O poder primitivo</small>
+          </div>
+        </div>
+
+        <!-- CARD 7 -->
+        <div class="item-card">
+          <div class="caixa" id="caixa7">
+            <span class="num">7</span>
+            <img
+              src="imagens/goku-dbs-broly.gif"
+              alt="Goku Super Saiyajin God"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Super Saiyajin God</span>
+          </div>
+          <div class="info-texto">
+            <strong>Super Saiyajin God</strong>
+            <small>Ki divino</small>
+          </div>
+        </div>
+
+        <!-- CARD 8 -->
+        <div class="item-card">
+          <div class="caixa" id="caixa8">
+            <span class="num">8</span>
+            <img
+              src="imagens/98ba1ff5567f365f1abf62910a620e3d.gif"
+              alt="Goku Super Saiyajin Blue"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Super Saiyajin Blue</span>
+          </div>
+          <div class="info-texto">
+            <strong>Super Saiyajin Blue</strong>
+            <small>Divindade controlada</small>
+          </div>
+        </div>
+
+        <!-- CARD 9 -->
+        <div class="item-card">
+          <div class="caixa" id="caixa9">
+            <span class="num">9</span>
+            <img
+              src="imagens/mui.gif"
+              alt="Goku Ultra Instinto"
+              onerror="this.style.display = 'none'"
+            />
+            <span class="placeholder">GIF - Ultra Instinto</span>
+          </div>
+          <div class="info-texto">
+            <strong>Ultra Instinto</strong>
+            <small>O limite final</small>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer id="rodape">
+      <p>© 2026 - Universo sem Limites. Projeto acadêmico.</p>
+    </footer>
+    <script>
+      (function () {
+        var cards = Array.prototype.slice.call(
+          document.querySelectorAll("#niveis .item-card"),
+        );
+        var scouter = document.getElementById("scouter");
+        var sForma = document.getElementById("sForma");
+        var sNum = document.getElementById("sNum");
+        var sMsg = document.getElementById("sMsg");
+        var btn = document.getElementById("btnTransformar");
+        var status = document.getElementById("statusTransformar");
+
+        // Números de poder inventados, só para o efeito (na ordem das caixas)
+        var dados = [
+          { p: 8000, msg: "Nível de guerreiro comum." },
+          { p: 80000, msg: "Poder multiplicado... cuidado com o corpo!" },
+          { p: 500000, msg: "Lendário detectado!" },
+          { p: 2000000, msg: "Poder subindo rápido!" },
+          { p: 10000000, msg: "Leitura muito alta!" },
+          { p: 50000000, msg: "Poder primitivo detectado." },
+          { p: 500000000, msg: "Ki divino... fora da escala!" },
+          { p: 5000000000, msg: "Scouter sobrecarregando!" },
+          { p: 99999999999, msg: "Seu poder é superior a 9000!", alerta: true },
+        ];
+
+        var raf = null;
+        var ancora = null; // card em que o scouter está preso
+        var transformando = false;
+        var audioCtx = null;
+        var timerEsconder = null;
+
+        function fmt(n) {
+          return Math.round(n).toLocaleString("pt-BR");
+        }
+
+        function apitar() {
+          try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            audioCtx = audioCtx || new AC();
+            if (audioCtx.state === "suspended") audioCtx.resume();
+            [0, 0.18].forEach(function (d) {
+              var o = audioCtx.createOscillator();
+              var g = audioCtx.createGain();
+              o.type = "square";
+              o.frequency.value = 1200;
+              g.gain.value = 0.05;
+              o.connect(g);
+              g.connect(audioCtx.destination);
+              o.start(audioCtx.currentTime + d);
+              o.stop(audioCtx.currentTime + d + 0.1);
+            });
+          } catch (e) {
+            /* sem som, sem problema */
+          }
+        }
+
+        function posicionarNoMouse(x, y) {
+          var w = scouter.offsetWidth,
+            h = scouter.offsetHeight;
+          var left = Math.min(x + 18, window.innerWidth - w - 10);
+          var top = y + 18;
+          if (top + h > window.innerHeight - 10) top = y - h - 14;
+          scouter.style.left = Math.max(10, left) + "px";
+          scouter.style.top = Math.max(10, top) + "px";
+        }
+
+        function ancorar(card) {
+          var r = card.getBoundingClientRect();
+          var w = scouter.offsetWidth,
+            h = scouter.offsetHeight;
+          var left = r.left + r.width / 2 - w / 2;
+          var top = r.top - h - 8;
+          if (top < 8) top = r.top + 8;
+          left = Math.max(10, Math.min(left, window.innerWidth - w - 10));
+          scouter.style.left = left + "px";
+          scouter.style.top = top + "px";
+        }
+
+        function contar(alvo, dur, fim) {
+          cancelAnimationFrame(raf);
+          var inicio = performance.now();
+          function tick(t) {
+            var k = Math.min(1, (t - inicio) / dur);
+            var suave = 1 - Math.pow(1 - k, 3);
+            sNum.textContent = fmt(alvo * suave);
+            if (ancora) ancorar(ancora);
+            if (k < 1) {
+              raf = requestAnimationFrame(tick);
+            } else if (fim) {
+              fim();
+            }
+          }
+          raf = requestAnimationFrame(tick);
+        }
+
+        function ligarScouter(i, card) {
+          var d = dados[i];
+          clearTimeout(timerEsconder);
+          sForma.textContent = card.querySelector("strong").textContent;
+          sNum.textContent = "0";
+          sMsg.textContent = "";
+          scouter.classList.remove("alerta");
+          scouter.classList.add("visivel");
+          contar(d.p, 900, function () {
+            sMsg.textContent = d.msg;
+            if (d.alerta) {
+              scouter.classList.add("alerta");
+              apitar();
+            }
+          });
+        }
+
+        function desligarScouter() {
+          cancelAnimationFrame(raf);
+          clearTimeout(timerEsconder);
+          ancora = null;
+          scouter.classList.remove("visivel", "alerta");
+        }
+
+        cards.forEach(function (card, i) {
+          var caixa = card.querySelector(".caixa");
+
+          caixa.addEventListener("mouseenter", function (e) {
+            if (transformando) return;
+            ancora = null;
+            ligarScouter(i, card);
+            posicionarNoMouse(e.clientX, e.clientY);
+          });
+          caixa.addEventListener("mousemove", function (e) {
+            if (transformando || ancora) return;
+            posicionarNoMouse(e.clientX, e.clientY);
+          });
+          caixa.addEventListener("mouseleave", function () {
+            if (transformando) return;
+            desligarScouter();
+          });
+
+          // toque (celular): mostra preso na caixa por alguns segundos
+          caixa.addEventListener("click", function () {
+            if (transformando) return;
+            if (window.matchMedia("(hover: hover)").matches) return;
+            ancora = card;
+            ligarScouter(i, card);
+            ancorar(card);
+            timerEsconder = setTimeout(desligarScouter, 3500);
+          });
+        });
+
+        function limparAtivas() {
+          cards.forEach(function (c) {
+            c.querySelector(".caixa").classList.remove("ativa");
+          });
+        }
+
+        function passo(i) {
+          limparAtivas();
+          var card = cards[i];
+          card.querySelector(".caixa").classList.add("ativa");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          status.textContent =
+            "Forma " +
+            (i + 1) +
+            " de " +
+            cards.length +
+            ": " +
+            card.querySelector("strong").textContent;
+          ancora = card;
+          ligarScouter(i, card);
+          ancorar(card);
+
+          if (i < cards.length - 1) {
+            setTimeout(function () {
+              passo(i + 1);
+            }, 1800);
+          } else {
+            setTimeout(function () {
+              limparAtivas();
+              desligarScouter();
+              transformando = false;
+              btn.disabled = false;
+              btn.textContent = "⚡ Transformar de novo";
+              status.textContent =
+                "Limite final alcançado! Passe o mouse nas caixas para ver cada poder.";
+            }, 3600);
+          }
+        }
+
+        btn.addEventListener("click", function () {
+          if (transformando) return;
+          transformando = true;
+          btn.disabled = true;
+          btn.textContent = "Transformando...";
+          desligarScouter();
+          window.scrollTo({
+            top: document.getElementById("niveis").offsetTop - 80,
+            behavior: "smooth",
+          });
+          setTimeout(function () {
+            passo(0);
+          }, 500);
+        });
+      })();
+    </script>
+  </body>
+</html>
