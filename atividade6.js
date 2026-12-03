@@ -1,3 +1,4 @@
+
 const form = document.getElementById("formLogin");
 const sucesso = document.getElementById("sucesso");
 
@@ -16,7 +17,8 @@ const campos = [
 
 function marcarErro(campo) {
   campo.input.classList.add("invalido");
-  campo.erro.textContent = "O campo " + campo.nome + " deve ser preenchido.";
+  campo.erro.textContent =
+    "O campo " + campo.nome + " deve ser preenchido.";
 }
 
 function limparErro(campo) {
@@ -26,6 +28,7 @@ function limparErro(campo) {
 
 form.addEventListener("submit", function (e) {
   e.preventDefault();
+
   sucesso.textContent = "";
 
   let valido = true;
@@ -40,17 +43,29 @@ form.addEventListener("submit", function (e) {
   });
 
   if (valido) {
-    sucesso.textContent = "Login realizado com sucesso! Redirecionando...";
-    // só vai para a próxima página se os dois campos estiverem preenchidos
+
+    sucesso.textContent =
+      "Login realizado com sucesso! Redirecionando...";
+
+    // Inicia a música após o clique do usuário
+    if (typeof window.iniciarMusica === "function") {
+      window.iniciarMusica();
+    } else {
+      console.error("A função iniciarMusica não foi encontrada!");
+    }
+
+    // Aguarda antes de mudar de página
     setTimeout(function () {
       window.location.href = "att1cc.html";
-    }, 800);
+    }, 1500);
   }
 });
 
-// tira o erro assim que o usuário começa a digitar
+// Remove os erros enquanto o usuário digita
 campos.forEach(function (campo) {
   campo.input.addEventListener("input", function () {
-    if (campo.input.value.trim() !== "") limparErro(campo);
+    if (campo.input.value.trim() !== "") {
+      limparErro(campo);
+    }
   });
 });
